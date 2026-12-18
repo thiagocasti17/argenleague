@@ -3154,6 +3154,33 @@ body.v2-preview .v2-notification-panel::before{
 </section>
 <!-- ===== REGLAS ===== -->
 <section id="clubespro">
+
+<div class="al-open-tournament-direct" role="region" aria-label="Torneo de reapertura con inscripciones abiertas">
+  <div class="al-open-tournament-direct-copy">
+    <span>🏆 INSCRIPCIONES ABIERTAS · CLUBES PRO · FC 27</span>
+    <h2>TORNEO DE REAPERTURA ARGENLEAGUE</h2>
+    <p>La inscripción está abierta. El capitán vincula su equipo desde su cuenta y confirma el cupo mediante un ticket en Discord.</p>
+    <small>CUPO SUJETO A CONFIRMACIÓN POR ARGENLEAGUE</small>
+  </div>
+  <button type="button" data-v2-relampago="clubes">VER TORNEO E INSCRIBIRME →</button>
+</div>
+<style id="al-open-tournament-direct-style">
+.al-open-tournament-direct{
+  display:flex;align-items:center;justify-content:space-between;gap:22px;
+  margin:18px 0 26px;padding:22px 24px;border:1px solid rgba(244,196,78,.42);
+  border-radius:14px;background:linear-gradient(115deg,rgba(143,105,26,.22),rgba(10,16,27,.96) 58%);
+  box-shadow:0 12px 34px rgba(0,0,0,.2)
+}
+.al-open-tournament-direct-copy{min-width:0}
+.al-open-tournament-direct-copy>span{display:block;color:#f2c65b;font:700 11px 'JetBrains Mono',monospace;letter-spacing:1px}
+.al-open-tournament-direct h2{margin:8px 0;color:#f5f7fb;font:700 clamp(20px,3vw,28px) 'Oswald',sans-serif}
+.al-open-tournament-direct p{margin:0 0 8px;color:#b9c2d0;font-size:13px;line-height:1.55}
+.al-open-tournament-direct small{color:#e6bd57;font:600 10px 'JetBrains Mono',monospace;letter-spacing:.5px}
+.al-open-tournament-direct button{flex:0 0 auto;border:0;border-radius:8px;padding:13px 17px;background:#f1c65b;color:#10141b;font:800 12px 'Oswald',sans-serif;letter-spacing:.6px;cursor:pointer}
+.al-open-tournament-direct button:hover{filter:brightness(1.08);transform:translateY(-1px)}
+@media(max-width:700px){.al-open-tournament-direct{align-items:stretch;flex-direction:column;padding:18px}.al-open-tournament-direct button{width:100%}}
+</style>
+
 <div class="v2-mode-hero v2-clubes-hero">
 <div class="v2-mode-hero-overlay"></div>
 <div class="v2-mode-hero-copy">
@@ -10045,44 +10072,5 @@ document.addEventListener('DOMContentLoaded',()=>{
     });
   }
   update();
-});</script>
-<style id="argenleague-visibility-fix">
-/* Evita que el contenido principal quede en blanco si otro script altera las pestañas. */
-main > section.active {
-  display: block !important;
-  visibility: visible !important;
-  opacity: 1 !important;
-}
-main > section:not(.active) {
-  display: none !important;
-}
-</style>
-
-
-<script id="argenleague-visibility-fallback">
-(function () {
-  function restoreVisibleSection() {
-    const sections = Array.from(document.querySelectorAll('main > section'));
-    if (!sections.length) return;
-    const admin = document.getElementById('admin');
-    const adminNav = document.querySelector('.tab-btn[data-tab="admin"]');
-    const adminAllowed = admin && admin.dataset.authorized === 'true';
-    const active = sections.find(section => section.classList.contains('active'));
-    if (!active || (active.id === 'admin' && !adminAllowed)) {
-      sections.forEach(section => section.classList.toggle('active', section.id === 'inicio'));
-      document.querySelectorAll('.tab-btn').forEach(button => {
-        button.classList.toggle('active', button.dataset.tab === 'inicio');
-      });
-    }
-  }
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', restoreVisibleSection, { once: true });
-  } else {
-    restoreVisibleSection();
-  }
-  window.addEventListener('pageshow', restoreVisibleSection);
-})();
-</script>
-
-</body>
+});</script></body>
 </html>
