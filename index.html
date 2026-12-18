@@ -10045,5 +10045,44 @@ document.addEventListener('DOMContentLoaded',()=>{
     });
   }
   update();
-});</script></body>
+});</script>
+<style id="argenleague-visibility-fix">
+/* Evita que el contenido principal quede en blanco si otro script altera las pestañas. */
+main > section.active {
+  display: block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+main > section:not(.active) {
+  display: none !important;
+}
+</style>
+
+
+<script id="argenleague-visibility-fallback">
+(function () {
+  function restoreVisibleSection() {
+    const sections = Array.from(document.querySelectorAll('main > section'));
+    if (!sections.length) return;
+    const admin = document.getElementById('admin');
+    const adminNav = document.querySelector('.tab-btn[data-tab="admin"]');
+    const adminAllowed = admin && admin.dataset.authorized === 'true';
+    const active = sections.find(section => section.classList.contains('active'));
+    if (!active || (active.id === 'admin' && !adminAllowed)) {
+      sections.forEach(section => section.classList.toggle('active', section.id === 'inicio'));
+      document.querySelectorAll('.tab-btn').forEach(button => {
+        button.classList.toggle('active', button.dataset.tab === 'inicio');
+      });
+    }
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', restoreVisibleSection, { once: true });
+  } else {
+    restoreVisibleSection();
+  }
+  window.addEventListener('pageshow', restoreVisibleSection);
+})();
+</script>
+
+</body>
 </html>
